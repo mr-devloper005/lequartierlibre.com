@@ -3,11 +3,11 @@ import { slot4BrandConfig } from '@/editable/theme/brand.config'
 export const pagesContent = {
   home: {
     metadata: {
-      title: 'Stories, visuals, and discoverable content',
-      description: 'Explore articles, images, listings, and curated posts through a cleaner reading-first experience.',
-      openGraphTitle: 'Stories, visuals, and discoverable content',
-      openGraphDescription: 'Discover articles, visual posts, and connected content through a calmer reading-first experience.',
-      keywords: ['story platform', 'article site', 'visual content', 'content discovery'],
+      title: 'Independent business stories, profiles, and visual ideas',
+      description: 'Discover independent business owners, strong visual work, and useful perspectives in one open editorial index.',
+      openGraphTitle: 'Independent business stories and visual ideas',
+      openGraphDescription: 'Meet the people, businesses, and ideas shaping a more independent way of working.',
+      keywords: ['independent business', 'business profiles', 'visual journal', 'founder stories'],
     },
     hero: {
       badge: 'Latest stories and visuals',

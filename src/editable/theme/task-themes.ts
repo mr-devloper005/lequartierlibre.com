@@ -32,34 +32,35 @@ export type TaskTheme = {
   radius: string
 }
 
-const YELP_FONT = "'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif"
+const EDITORIAL_DISPLAY = "'Space Grotesk', system-ui, sans-serif"
+const EDITORIAL_BODY = "'IBM Plex Mono', 'Courier New', monospace"
 
 // Shared Yelp palette — every task inherits this; only kicker/note differ.
 const base = {
   dark: false,
-  fontDisplay: YELP_FONT,
-  fontBody: YELP_FONT,
-  bg: '#ffffff',
-  surface: '#ffffff',
-  raised: '#f7f7f7',
-  text: '#1a1a1a',
-  muted: '#6b6b6b',
-  line: '#e6e6e6',
-  accent: '#d32323',
-  accentSoft: '#fdecec',
+  fontDisplay: EDITORIAL_DISPLAY,
+  fontBody: EDITORIAL_BODY,
+  bg: '#e9e9e8',
+  surface: '#f2f2f0',
+  raised: '#dcdcd9',
+  text: '#101119',
+  muted: '#66676c',
+  line: '#bdbdb9',
+  accent: '#3026a8',
+  accentSoft: '#dedcf8',
   onAccent: '#ffffff',
-  glow: 'rgba(211,35,35,0.06)',
-  radius: '0.75rem',
+  glow: 'rgba(48,38,168,0.12)',
+  radius: '0rem',
 } satisfies Omit<TaskTheme, 'kicker' | 'note'>
 
 export const taskThemes: Record<TaskKey, TaskTheme> = {
-  article: { ...base, kicker: 'Articles', note: 'In-depth reads, guides and stories worth your time.' },
-  listing: { ...base, kicker: 'Businesses', note: 'Find, compare and connect with local businesses.' },
-  classified: { ...base, kicker: 'Marketplace', note: 'Fresh offers and listings, ready to act on.' },
-  image: { ...base, kicker: 'Photos', note: 'A visual feed of standout images and galleries.' },
-  sbm: { ...base, kicker: 'Bookmarks', note: 'Curated resources and links worth saving.' },
-  pdf: { ...base, kicker: 'Documents', note: 'Downloadable guides, reports and references.' },
-  profile: { ...base, kicker: 'People', note: 'Discover creators, businesses and profiles.' },
+  article: { ...base, kicker: 'Journal', note: 'Independent perspectives, practical ideas, and stories worth carrying forward.' },
+  listing: { ...base, kicker: 'Directory', note: 'A clear index of businesses, places, and useful connections.' },
+  classified: { ...base, kicker: 'Exchange', note: 'Current opportunities, offers, and practical calls to action.' },
+  image: { ...base, kicker: 'Visual index', note: 'Work, places, objects, and ideas documented through images.' },
+  sbm: { ...base, kicker: 'Reference desk', note: 'A considered collection of useful links and outside resources.' },
+  pdf: { ...base, kicker: 'Library', note: 'Documents, field notes, guides, and downloadable references.' },
+  profile: { ...base, kicker: 'People', note: 'The owners, makers, and independent minds behind the work.' },
 }
 
 export function getTaskTheme(task: TaskKey): TaskTheme {
