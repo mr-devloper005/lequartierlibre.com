@@ -51,25 +51,26 @@ export default function ContactPage() {
 
   return (
     <EditableSiteShell className={tone.shell}>
-      <main className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <section className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--slot4-accent)]">{pagesContent.contact.eyebrow}</p>
-            <h1 className="editable-display mt-4 text-5xl font-semibold tracking-[-0.02em]">{pagesContent.contact.title}</h1>
-            <p className={`mt-5 max-w-2xl text-sm leading-8 ${tone.muted}`}>{pagesContent.contact.description}</p>
-            <div className="mt-8 space-y-4">
-              {lanes.map((lane) => (
-                <div key={lane.title} className={`rounded-sm p-5 ${tone.soft}`}>
+      <main className="mx-auto max-w-[var(--editable-container)] px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
+        <section className="grid border border-[var(--editable-border)] lg:grid-cols-[0.95fr_1.05fr]">
+          <div className="border-b border-[var(--editable-border)] p-7 lg:border-b-0 lg:border-r lg:p-12">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[var(--slot4-accent)]">{pagesContent.contact.eyebrow}</p>
+            <h1 className="editable-display mt-7 text-5xl font-light uppercase leading-[.9] tracking-[-0.06em] sm:text-6xl">{pagesContent.contact.title}</h1>
+            <p className={`mt-7 max-w-2xl font-mono text-sm leading-7 ${tone.muted}`}>{pagesContent.contact.description}</p>
+            <div className="mt-10 border-t border-[var(--editable-border)]">
+              {lanes.map((lane, index) => (
+                <div key={lane.title} className={`border-b border-[var(--editable-border)] p-5 ${tone.soft}`}>
+                  <span className="font-mono text-[10px] text-[var(--slot4-muted-text)]">0{index + 1}</span>
                   <lane.icon className="h-5 w-5 text-[var(--slot4-accent)]" />
-                  <h2 className="editable-display mt-3 text-xl font-semibold">{lane.title}</h2>
-                  <p className={`mt-2 text-sm leading-7 ${tone.muted}`}>{lane.body}</p>
+                  <h2 className="editable-display mt-3 text-xl font-light uppercase tracking-[-0.03em]">{lane.title}</h2>
+                  <p className={`mt-2 font-mono text-xs leading-6 ${tone.muted}`}>{lane.body}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className={`rounded-sm p-7 ${tone.panel}`}>
-            <h2 className="editable-display text-2xl font-semibold">{pagesContent.contact.formTitle}</h2>
+          <div className={`p-7 lg:p-12 ${tone.panel}`}>
+            <h2 className="editable-display text-3xl font-light uppercase tracking-[-0.04em]">{pagesContent.contact.formTitle}</h2>
             <EditableContactLeadForm />
           </div>
         </section>
